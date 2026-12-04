@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi órgano — repertorio para la iglesia</title>
+  <link rel="icon" type="image/jpeg" href="assets/icono.jpg">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <aside id="lateral">
+    <div class="marca">
+      <img src="assets/icono.jpg" alt="" width="52" height="52">
+      <div>
+        <h1>Mi órgano</h1>
+        <p class="sub">Repertorio para la iglesia</p>
+      </div>
+    </div>
+    <div id="resumen"></div>
+    <label class="filtro">Dificultad
+      <select id="filtro">
+        <option value="0">Todas</option>
+        <option value="1">Nivel 1 · fácil</option>
+        <option value="2">Nivel 2 · intermedio</option>
+        <option value="3">Nivel 3 · avanzado</option>
+      </select>
+    </label>
+    <nav id="lista"></nav>
+    <button class="ancho" data-vista="guia">Primeros pasos</button>
+    <button class="ancho" data-vista="editor">+ Agregar un canto</button>
+  </aside>
+
+  <main>
+    <section id="vista-cancion">
+      <header>
+        <div>
+          <h2 id="titulo"></h2>
+          <p id="datos" class="sub"></p>
+        </div>
+        <label class="estado">Mi avance
+          <select id="estado">
+            <option value="nuevo">Por aprender</option>
+            <option value="practicando">Practicando</option>
+            <option value="dominado">Lo domino</option>
+          </select>
+        </label>
+      </header>
+      <p id="consejo" class="consejo"></p>
+
+      <div class="controles">
+        <div class="grupo" id="manos">
+          <button data-mano="derecha">Mano derecha</button>
+          <button data-mano="izquierda">Mano izquierda</button>
+          <button data-mano="ambas" class="activo">Ambas</button>
+        </div>
+        <div class="grupo">
+          <button id="escuchar" class="principal">▶ Escuchar</button>
+          <button id="practicar">Practicar</button>
+        </div>
+        <div class="grupo">
+          <button id="anterior" title="Flecha izquierda">◀ Paso</button>
+          <button id="siguiente" title="Flecha derecha">Paso ▶</button>
+          <button id="reiniciar">⟲ Inicio</button>
+        </div>
+        <label>Velocidad <input type="range" id="tempo" min="30" max="140"> <output id="tempo-valor"></output></label>
+        <label>Compases <input type="number" id="desde" min="1"> a <input type="number" id="hasta" min="1"></label>
+        <label><input type="checkbox" id="repetir"> Repetir</label>
+        <label><input type="checkbox" id="nombres" checked> Nombres de notas</label>
+        <label><input type="checkbox" id="dedos" checked> Dedos</label>
+      </div>
+
+      <div id="partitura"></div>
+
+      <div id="panel-teclado">
+        <div class="ahora">
+          <div class="mano-info izq"><b>Izquierda</b><span id="info-izq"></span></div>
+          <div id="mensaje" role="status"></div>
+          <div class="mano-info der"><b>Derecha</b><span id="info-der"></span></div>
+        </div>
+        <div id="teclado-marco"><div id="teclado"></div></div>
+        <p class="ayuda">
+          Toca con el ratón, con tu computadora (<kbd>A S D F G H J K</kbd> teclas blancas, <kbd>W E T Y U</kbd> negras,
+          <kbd>Z</kbd>/<kbd>X</kbd> bajar o subir octava, ahora desde <span id="octava">Do4</span>) o con un teclado MIDI.
+          <button id="midi">Conectar MIDI</button>
+        </p>
+      </div>
+    </section>
+
+    <section id="vista-guia" hidden>
+      <h2>Primeros pasos en el órgano</h2>
+      <h3>Los dedos</h3>
+      <p>En ambas manos se numeran igual: <b>1</b> pulgar, <b>2</b> índice, <b>3</b> medio, <b>4</b> anular, <b>5</b> meñique.
+         En la partitura, los números de arriba son de la mano derecha y los de abajo de la izquierda.</p>
+      <h3>La postura</h3>
+      <ul>
+        <li>Siéntate al centro del banco, con la espalda recta y los antebrazos a la altura del teclado.</li>
+        <li>Dedos curvos, como sosteniendo una pelota pequeña. La muñeca quieta y relajada.</li>
+        <li>El Do central (Do4) es el Do que queda más o menos al centro del teclado, a la izquierda de un grupo de dos teclas negras.</li>
+      </ul>
+      <h3>Lo que hace distinto al órgano</h3>
+      <ul>
+        <li><b>El sonido no se apaga</b> mientras la tecla está abajo, y se corta en cuanto la sueltas.</li>
+        <li><b>No hay pedal de resonancia</b> como en el piano: el ligado se hace con los dedos.</li>
+        <li><b>Sustitución de dedos:</b> con la tecla abajo, cambia de dedo sin soltarla para poder seguir ligando.</li>
+        <li><b>Notas repetidas:</b> levanta apenas la tecla para que se escuchen las dos. En acordes seguidos, las notas comunes se pueden dejar sostenidas.</li>
+        <li><b>Registros:</b> para empezar usa flautas o principal de 8'. Añade 4' cuando cante la asamblea.</li>
+      </ul>
+      <h3>Plan de estudio sugerido (20 a 30 minutos al día)</h3>
+      <ol>
+        <li>5 minutos de ejercicios: cinco dedos, escala y acordes.</li>
+        <li>Mano derecha sola, de 2 a 4 compases, con «Repetir» activado.</li>
+        <li>Mano izquierda sola, los mismos compases.</li>
+        <li>Ambas manos, a velocidad lenta. Sube la velocidad solo cuando salga limpio tres veces seguidas.</li>
+        <li>Termina tocando completo un canto que ya domines.</li>
+      </ol>
+      <p>Los cantos están agrupados por momento de la misa y ordenados por nivel; usa el filtro «Dificultad» para empezar por el nivel 1. En diciembre conviene empezar pronto «Noche de paz».</p>
+    </section>
+
+    <section id="vista-editor" hidden>
+      <h2>Agregar un canto</h2>
+      <p>Copia las notas de tu partitura con este formato: <code>NOTA/DURACIÓN:DEDO</code>.</p>
+      <ul>
+        <li>Notas: <code>C D E F G A B</code> = Do Re Mi Fa Sol La Si, con octava. <code>C4</code> es el Do central. Sostenido <code>F#4</code>, bemol <code>Bb3</code>.</li>
+        <li>Duración: <code>1</code> negra (se puede omitir), <code>2</code> blanca, <code>4</code> redonda, <code>0.5</code> corchea, <code>1.5</code> negra con puntillo.</li>
+        <li>Acorde: <code>[C3:5 E3:3 G3:1]/4</code> · Silencio: <code>r/2</code> · Barra de compás: <code>|</code></li>
+      </ul>
+      <form id="formulario">
+        <label>Título <input name="titulo" required></label>
+        <div class="fila">
+          <label>Momento de la misa <select name="categoria" id="momento"></select></label>
+          <label>Dificultad
+            <select name="nivel"><option value="1">1 · fácil</option><option value="2">2 · intermedio</option><option value="3">3 · avanzado</option></select>
+          </label>
+        </div>
+        <div class="fila">
+          <label>Compás
+            <select name="compas"><option>4/4</option><option>3/4</option><option>2/4</option><option>6/8</option><option>libre</option></select>
+          </label>
+          <label>Tonalidad
+            <select name="tono">
+              <option value="C">Do mayor / La menor</option>
+              <option value="G">Sol mayor / Mi menor (1 ♯)</option>
+              <option value="D">Re mayor / Si menor (2 ♯)</option>
+              <option value="A">La mayor (3 ♯)</option>
+              <option value="E">Mi mayor (4 ♯)</option>
+              <option value="F">Fa mayor / Re menor (1 ♭)</option>
+              <option value="Bb">Si♭ mayor / Sol menor (2 ♭)</option>
+              <option value="Eb">Mi♭ mayor / Do menor (3 ♭)</option>
+              <option value="Ab">La♭ mayor / Fa menor (4 ♭)</option>
+            </select>
+          </label>
+          <label>Velocidad <input name="tempo" type="number" min="30" max="140" value="72"></label>
+        </div>
+        <label>Mano derecha <textarea name="derecha" rows="4" placeholder="E4:3 E4:3 F4:4 G4:5 | G4/4:5"></textarea></label>
+        <label>Mano izquierda <textarea name="izquierda" rows="4" placeholder="[C3:5 E3:3 G3:1]/4 | [B2:5 D3:3 G3:1]/4"></textarea></label>
+        <p id="error" class="error"></p>
+        <div class="grupo">
+          <button type="submit" class="principal">Guardar canto</button>
+          <button type="button" id="borrar" hidden>Eliminar</button>
+          <button type="button" id="limpiar">Nuevo en blanco</button>
+        </div>
+      </form>
+      <h3>Mis cantos</h3>
+      <p class="sub">Se guardan en este navegador. Haz un respaldo de vez en cuando.</p>
+      <div id="mios"></div>
+      <div class="grupo">
+        <button id="exportar">Descargar respaldo</button>
+        <label class="boton">Cargar respaldo <input type="file" id="importar" accept=".json" hidden></label>
+      </div>
+    </section>
+  </main>
+
+  <script src="canciones.js"></script>
+  <script src="himnos.js"></script>
+  <script src="gregoriano.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
